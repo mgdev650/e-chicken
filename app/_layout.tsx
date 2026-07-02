@@ -1,24 +1,33 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
 import React from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { ThemeProvider, useTheme } from '../context/ThemeContext';
+import {LanguageProvider} from '../context/LanguageContext'
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
+function AuthLayoutContent() {
+  const { theme } = useTheme();
+  const { dark: isDark } = theme;
+
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(Auth)" options={{ headerShown: false }} />
+    <SafeAreaProvider>
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <StatusBar style={isDark ? "light" : "dark"} />
+        <Stack screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="(Auth)" options={{ headerShown: false }} />
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        {/* <Stack.Screen name="checking" options={{ headerShown: false }} />
-        <Stack.Screen name="(Lecturers auth)" options={{ headerShown: false }} />
-        <Stack.Screen name="(Authentication)" options={{ headerShown: false }} />
-        <Stack.Screen name="Dashboard" options={{ headerShown: false }} /> */}
-      </Stack>
-      <StatusBar style="auto" />
+        <Stack.Screen name="pages" options={{ headerShown: false }} />
+        </Stack>
+      </GestureHandlerRootView>
+    </SafeAreaProvider>
+  );
+}
+
+export default function AuthLayout() {
+  return (
+    <ThemeProvider>
+      <AuthLayoutContent />
     </ThemeProvider>
   );
 }
